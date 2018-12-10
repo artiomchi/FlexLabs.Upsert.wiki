@@ -6,6 +6,13 @@ There are several things to consider:
 
   In the case where you know exactly the values of these generated columns (and they are your unique key), you probably want to run an update operation, not an upsert
 * The column(s) used have to be unique in the database table - usually part of a unique index, or a primary key
+* In the case of MySQL, you can't set a match expression in your query - the MySQL engine will use the unique key set on the table to perform the unique match
+* If you're using a `Guid`/`string` key on your table that is **not** database generated, you might want to decorate your key to mark it as not database generated. EFCore will by default try to autogenerate a value for these keys, and the upsert library will throw an exception if you try to use it otherwise (see point 1 above)
+
+  ```csharp
+  [Key, DatabaseGenerated(DatabaseGeneratedOption.None)]
+  public string ID { get; set; }
+  ```
 
 Selecting which columns to use is simple. In the case when you only use a single column to match you can reference it directly:
 
