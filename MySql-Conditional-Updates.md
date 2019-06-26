@@ -1,3 +1,9 @@
+**UPDATE:** This is no longer the case, since a workaround has been implemented in [#47](/artiomchi/FlexLabs.Upsert/issues/47)
+
+This page will be left here, since exceptions from the older version still reference it.
+
+---
+
 Due to MySQL database constraints, adding conditional filters to which rows would be updated during an upsert operation seems to be impossible.
 
 For example, if we have this entry in our database: 
