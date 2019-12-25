@@ -41,6 +41,12 @@ var newVisit = new DailyVisit
 };
 ```
 
+To access the Upsert extension methods, you'll have to make sure to add this reference to your usings:
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+```
+
 A typical upsert call using the library will look something like this:
 
 ```csharp
